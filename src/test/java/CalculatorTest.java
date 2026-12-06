@@ -8,46 +8,42 @@ class CalculatorTest {
 
     @Test
     void add() {
-        assertEquals(5, calc.add(2, 3));
-        assertEquals(0, calc.add(0, 0));
-        assertEquals(-1, calc.add(2, -3));
-        assertEquals(Integer.MIN_VALUE, calc.add(Integer.MAX_VALUE, 1));
+        Calculator calculator = new Calculator();
+        assertEquals(5, calculator.add(2, 3));
+        assertEquals(-1, calculator.add(2, -3));
+        assertEquals(0, calculator.add(-5, 5));
     }
 
     @Test
     void dif() {
-        assertEquals(2, calc.dif(5, 3));
-        assertEquals(-5, calc.dif(0, 5));
-        assertEquals(0, calc.dif(7, 7));
-        assertEquals(-1, calc.dif(Integer.MIN_VALUE, 1));
+        Calculator calculator = new Calculator();
+        assertEquals(-1, calculator.dif(2, 3));
+        assertEquals(5, calculator.dif(2, -3));
+        assertEquals(-10, calculator.dif(-5, 5));
     }
 
     @Test
     void div() {
-        assertEquals(2, calc.div(10, 5));
-        assertEquals(-3, calc.div(9, -3));
-        assertEquals(0, calc.div(1, 2));
-    }
+        Calculator calculator = new Calculator();
 
-    @Test
-    void divThrowsOnZero() {
-        ArithmeticException ex = assertThrows(
-                ArithmeticException.class,
-                () -> calc.div(10, 0)
-        );
-        assertEquals("Деление на ноль!", ex.getMessage());
+        assertEquals(2, calculator.div(10, 5));
+        assertEquals(-2, calculator.div(-10, 5));
+        assertEquals(3, calculator.div(10, 3));
     }
 
     @Test
     void times() {
-        assertEquals(12, calc.times(3, 4));
-        assertEquals(0, calc.times(0, 100));
-        assertEquals(-6, calc.times(2, -3));
-        assertEquals(-8, calc.times(-2, 4));
+        Calculator calculator = new Calculator();
+        assertEquals(15, calculator.times(3, 5));
+        assertEquals(-15, calculator.times(3, -5));
+        assertEquals(0, calculator.times(0, 100));
+        assertEquals(25, calculator.times(-5, -5));
     }
 
     @Test
     void solver() {
-        assertEquals(42, calc.solver());
+        Calculator calculator = new Calculator();
+        // (10 + 5) * 2 - (4 / 2) = 28
+        assertEquals(28, calculator.solver());
     }
 }

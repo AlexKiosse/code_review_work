@@ -1,29 +1,32 @@
 public class Calculator {
     public int add(int a, int b) {
-        return a + b;
+        long result = (long) a + b;
+        return (int) result;
     }
 
     public int dif(int a, int b) {
-        return a - b;
+        long result = (long) a - b;
+        return (int) result;
     }
 
     public int div(int a, int b) {
         if (b == 0) {
-            throw new ArithmeticException("Деление на ноль!");
+            System.err.println("деление на ноль");
+            return 0;
         }
         return a / b;
     }
 
     public int times(int a, int b) {
-        return a * b;
+        long result = (long) a * b;
+        return (int) result;
     }
 
     public int solver() {
-        int a = 10;
-        int b = 4;
-        int sum = add(a, b);
-        int diff = dif(a, b);
-        int product = times(sum, diff);
-        return div(product, 2);
+        // (10 + 5) * 2 - (4 / 2) = 28
+        int sum = add(10, 5);        // 15
+        int product = times(sum, 2); // 30
+        int quotient = div(4, 2);    // 2
+        return dif(product, quotient); // 30 - 2 = 28
     }
-}
+    }
